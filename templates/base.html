@@ -34,7 +34,7 @@
       {%- include "icon.html" -%}
     </a>
     <nav aria-label="Main">
-      <a href="{{ get_url(path='@/writing/_index.md') }}"{% if section?.path == "/writing/" or (page?.path or "") is starting_with(pat="/writing/") %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ get_url(path='@/posts/_index.md') }}"{% if section?.path == "/posts/" or (page?.path or "") is starting_with(pat="/posts/") %} aria-current="page"{% endif %}>Posts</a>
       <a href="{{ get_url(path='@/projects.md') }}"{% if page?.path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ config.extra.github }}">GitHub</a>
     </nav>

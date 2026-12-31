@@ -1,14 +1,14 @@
 # somesh.sasalatti.com
 
-My personal site: a short bio, writing and projects. Built with [Zola](https://www.getzola.org)
+My personal site: a short bio, posts and projects. Built with [Zola](https://www.getzola.org)
 and published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `master`.
 
 ## Write a post
 
-Add a Markdown file to `content/writing/`, named with the date and a short slug:
+Add a Markdown file to `content/posts/`, named with the date and a short slug:
 
 ```
-content/writing/2027-01-15-my-post.md
+content/posts/2027-01-15-my-post.md
 ```
 
 ```toml
