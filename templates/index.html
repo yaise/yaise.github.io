@@ -4,14 +4,4 @@
   <h1 class="visually-hidden">{{ section.title }}</h1>
   {{ section.content | safe }}
 </section>
-{%- set posts = get_section(path="posts/_index.md") %}
-{%- if posts.pages %}
-<section class="recent">
-  <h2>Recent posts</h2>
-  {{ <post_list pages={posts.pages[:5]} /> }}
-  {%- if posts.pages | length > 5 %}
-  <p class="more"><a href="{{ posts.permalink | safe }}">All posts</a></p>
-  {%- endif %}
-</section>
-{%- endif %}
 {% endblock %}
