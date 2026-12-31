@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="bio prose">
-  <h1>{{ section.title }}</h1>
+  <h1 class="visually-hidden">{{ section.title }}</h1>
   {{ section.content | safe }}
 </section>
 {%- set posts = get_section(path="posts/_index.md") %}

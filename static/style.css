@@ -59,9 +59,7 @@ html {
 }
 
 body {
-  margin: 0 auto;
-  max-width: 36rem;
-  padding: 1.5rem 1.25rem 3rem;
+  margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -74,31 +72,106 @@ a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset
 a:hover { text-decoration-thickness: 0.12em; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
 
-/* Header and footer */
+/* Page frame: header across the top, menu in the left margin, text column on the right. */
+.page {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+@media (min-width: 60em) {
+  .page { max-width: 50rem; padding-top: 1.75rem; }
+  .layout {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 36rem);
+    column-gap: 4rem;
+  }
+}
+.content { min-width: 0; }
+
+/* Header: logo and name on the left, icon links and the theme switch on the right */
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.75rem;
   font-family: var(--font-ui);
 }
-.home-link { display: block; line-height: 0; border-radius: 22%; }
-.ss-icon { width: 2.25rem; height: 2.25rem; }
+@media (min-width: 60em) { .site-header { margin-bottom: 3rem; } }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  border-radius: 6px;
+}
+.brand:hover .brand-name { text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.25em; }
+.ss-icon { width: 2rem; height: 2rem; flex: none; }
 .ss-icon .bg { fill: var(--ss-bg); }
 .ss-icon .outer { stroke: var(--ss-outer); }
 .ss-icon .inner { stroke: var(--ss-inner); }
 
-.site-header nav { display: flex; align-items: center; gap: 1.25rem; font-size: 0.9rem; font-weight: 500; }
+.header-actions { display: flex; align-items: center; gap: 0.1rem; margin-right: -0.4rem; }
+.header-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;          /* 44px tap target on desktop (see below), 33px on phones */
+  height: 1.85rem;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.header-actions a:hover { color: var(--text); background: var(--code-bg); }
+.header-actions a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.header-actions svg { width: 1.05rem; height: 1.05rem; }
+
+/* Left-margin menu. On phones it sits as a row under the header. */
+.side-nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+@media (min-width: 60em) {
+  .side-nav {
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.35rem 0 0;
+    border: 0;
+    position: sticky;
+    top: 1.75rem;
+    align-self: start;
+  }
+}
+/* Narrow phones (360px): tighten the header so logo, name and icons stay on one line. */
+@media (max-width: 24em) {
+  .site-header { column-gap: 0.5rem; }
+  .brand { gap: 0.5rem; font-size: 0.85rem; }
+  .ss-icon { width: 1.75rem; height: 1.75rem; }
+  .header-actions a, .header-actions .theme-toggle { width: 1.75rem; height: 1.75rem; }
+}
+
+.side-nav a { color: var(--text); text-decoration: none; padding: 0.2rem 0; }
+.side-nav a:hover,
+.side-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.3em; }
 
 /* Theme switch: hidden until the script runs, so it never shows without JavaScript. */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  margin: -0.4rem -0.5rem -0.4rem -0.4rem;
+  width: 1.85rem;
+  height: 1.85rem;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -107,6 +180,9 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
   cursor: pointer;
 }
 .theme-toggle[hidden] { display: none; }
+@media (min-width: 48em) {
+  .header-actions a, .header-actions .theme-toggle { width: 2.2rem; height: 2.2rem; }
+}
 .theme-toggle:hover { background: var(--code-bg); }
 .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .theme-toggle svg { width: 1.1rem; height: 1.1rem; }
@@ -118,14 +194,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .moon { display: none; }
-.site-header nav a { color: var(--text); text-decoration: none; padding: 0.4rem 0; }
-.site-header nav a:hover,
-.site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.3em; }
 
 .site-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
   margin-top: 4rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
@@ -133,20 +203,14 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
   font-size: 0.8rem;
   color: var(--muted);
 }
-.site-footer { align-items: center; }
-.social { display: flex; gap: 0.35rem; margin-right: -0.45rem; }
-.social a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.2rem;          /* comfortable tap target */
-  height: 2.2rem;
-  border-radius: 50%;
-  color: var(--muted);
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-.social a:hover { color: var(--text); background: var(--code-bg); }
-.social a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.social svg { width: 1.05rem; height: 1.05rem; }
 
 /* Headings, dates and labels use Inter */
 h1, h2, h3, h4 {
@@ -235,7 +299,7 @@ img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
 figure { margin: 0 0 1.5rem; }
 figcaption { color: var(--muted); font-size: 0.8rem; line-height: 1.45; margin-top: 0.6rem; text-align: center; }
 @media (min-width: 48em) {
-  figure.wide { margin-left: -4rem; margin-right: -4rem; }
+  figure.wide { margin-left: -2rem; margin-right: -2rem; }
 }
 .prose table {
   display: block;
