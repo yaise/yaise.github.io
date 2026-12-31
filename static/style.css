@@ -106,7 +106,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 1.05rem;      /* 21px on desktop, about 19px on phones */
   letter-spacing: -0.01em;
   border-radius: 6px;
 }
@@ -128,7 +128,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 }
 .header-actions a:hover { color: var(--text); background: var(--code-bg); }
 .header-actions a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.header-actions svg { width: 1.05rem; height: 1.05rem; }
+.header-actions svg { width: 0.85rem; height: 0.85rem; }   /* 17px on desktop, about 15px on phones */
 
 /* Left-margin menu. On phones it sits as a row under the header. */
 .side-nav {
@@ -139,7 +139,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-ui);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 @media (min-width: 60em) {
   .side-nav {
@@ -156,9 +156,9 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 /* Narrow phones (360px): tighten the header so logo, name and icons stay on one line. */
 @media (max-width: 24em) {
   .site-header { column-gap: 0.5rem; }
-  .brand { gap: 0.5rem; font-size: 0.85rem; }
+  .brand { gap: 0.5rem; font-size: 0.95rem; }
   .ss-icon { width: 1.75rem; height: 1.75rem; }
-  .header-actions a, .header-actions .theme-toggle { width: 1.75rem; height: 1.75rem; }
+  .header-actions a, .header-actions .theme-toggle { width: 1.6rem; height: 1.6rem; }
 }
 
 .side-nav a { color: var(--text); text-decoration: none; padding: 0.2rem 0; }
@@ -185,7 +185,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 }
 .theme-toggle:hover { background: var(--code-bg); }
 .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
+.header-actions .theme-toggle svg { width: 0.9rem; height: 0.9rem; }
 /* Show the moon in light mode (go dark) and the sun in dark mode (go light). */
 .theme-toggle .sun { display: none; }
 @media (prefers-color-scheme: dark) {
