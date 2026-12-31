@@ -17,8 +17,9 @@
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* Dark: follows the device setting unless the visitor picked light with the switch. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #171b21;
     --text: #eceae6;
     --muted: #b0b4bb;
@@ -29,6 +30,21 @@
     --ss-outer: #eceae6;
     --ss-inner: #e0978d;
   }
+}
+/* A choice made with the theme switch wins over the device setting.
+   color-scheme also flips the code highlighting, which uses light-dark(). */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171b21;
+  --text: #eceae6;
+  --muted: #b0b4bb;
+  --link: #e0978d;
+  --code-bg: #232831;
+  --rule: #3a414d;
+  --ss-bg: #28303c;
+  --ss-outer: #eceae6;
+  --ss-inner: #e0978d;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,7 +89,35 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 .ss-icon .outer { stroke: var(--ss-outer); }
 .ss-icon .inner { stroke: var(--ss-inner); }
 
-.site-header nav { display: flex; gap: 1.25rem; font-size: 0.9rem; font-weight: 500; }
+.site-header nav { display: flex; align-items: center; gap: 1.25rem; font-size: 0.9rem; font-weight: 500; }
+
+/* Theme switch: hidden until the script runs, so it never shows without JavaScript. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: -0.4rem -0.5rem -0.4rem -0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: var(--code-bg); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
+/* Show the moon in light mode (go dark) and the sun in dark mode (go light). */
+.theme-toggle .sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+}
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
 .site-header nav a { color: var(--text); text-decoration: none; padding: 0.4rem 0; }
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.3em; }
@@ -89,7 +133,20 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
   font-size: 0.8rem;
   color: var(--muted);
 }
-.site-footer a { color: var(--muted); }
+.site-footer { align-items: center; }
+.social { display: flex; gap: 0.35rem; margin-right: -0.45rem; }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;          /* comfortable tap target */
+  height: 2.2rem;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.social a:hover { color: var(--text); background: var(--code-bg); }
+.social a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.social svg { width: 1.05rem; height: 1.05rem; }
 
 /* Headings, dates and labels use Inter */
 h1, h2, h3, h4 {
