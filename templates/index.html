@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="bio prose">
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+</section>
+{%- set writing = get_section(path="writing/_index.md") %}
+{%- if writing.pages %}
+<section class="recent">
+  <h2>Recent writing</h2>
+  {{ <post_list pages={writing.pages[:5]} /> }}
+  {%- if writing.pages | length > 5 %}
+  <p class="more"><a href="{{ writing.permalink | safe }}">All writing</a></p>
+  {%- endif %}
+</section>
+{%- endif %}
+{% endblock %}

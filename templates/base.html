@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ config.default_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page?.title -%}{%- set page_title = page.title ~ " · " ~ config.title -%}
+  {%- elif section?.title and section.path != "/" -%}{%- set page_title = section.title ~ " · " ~ config.title -%}
+  {%- elif term?.name -%}{%- set page_title = "#" ~ term.name ~ " · " ~ config.title -%}
+  {%- elif taxonomy -%}{%- set page_title = "Tags · " ~ config.title -%}
+  {%- else -%}{%- set page_title = config.title -%}
+  {%- endif %}
+  <title>{% block title %}{{ page_title }}{% endblock %}</title>
+  {%- if page?.description %}{% set desc = page.description %}{% else %}{% set desc = config.description %}{% endif %}
+  <meta name="description" content="{{ desc | trim }}">
+  {%- if current_url %}
+  <link rel="canonical" href="{{ current_url | safe }}">
+  {%- endif %}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171b21" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ get_url(path='favicon.ico') }}" sizes="32x32">
+  <link rel="icon" href="{{ get_url(path='icon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ get_url(path='apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ get_url(path='site.webmanifest') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="home-link" href="{{ get_url(path='/') }}" aria-label="Home">
+      {%- include "icon.html" -%}
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ get_url(path='@/writing/_index.md') }}"{% if section?.path == "/writing/" or (page?.path or "") is starting_with(pat="/writing/") %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ get_url(path='@/projects.md') }}"{% if page?.path == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ config.extra.github }}">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <span>© {{ now() | date(format="%Y") }} {{ config.title }}</span>
+    <a href="{{ get_url(path='atom.xml', trailing_slash=false) }}">Feed</a>
+  </footer>
+</body>
+</html>

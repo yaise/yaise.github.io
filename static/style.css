@@ -1,0 +1,198 @@
+/* Slate navy. Every text and background pair below is at least 7:1 (WCAG AAA). */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f7f5;
+  --text: #222b39;
+  --muted: #4d5460;
+  --link: #843f39;
+  --code-bg: #e9e9e6;
+  --rule: #d4d4cf;
+  /* SS icon */
+  --ss-bg: #222b39;
+  --ss-outer: #f7f7f5;
+  --ss-inner: #b9625a;
+
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Newsreader", Charter, "Iowan Old Style", Georgia, serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171b21;
+    --text: #eceae6;
+    --muted: #b0b4bb;
+    --link: #e0978d;
+    --code-bg: #232831;
+    --rule: #3a414d;
+    --ss-bg: #28303c;
+    --ss-outer: #eceae6;
+    --ss-inner: #e0978d;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 18px;               /* phones */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (min-width: 48em) {
+  html { font-size: 20px; }      /* tablets and desktop */
+}
+
+body {
+  margin: 0 auto;
+  max-width: 36rem;
+  padding: 1.5rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 0.12em; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+/* Header and footer */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-ui);
+}
+.home-link { display: block; line-height: 0; border-radius: 22%; }
+.ss-icon { width: 2.25rem; height: 2.25rem; }
+.ss-icon .bg { fill: var(--ss-bg); }
+.ss-icon .outer { stroke: var(--ss-outer); }
+.ss-icon .inner { stroke: var(--ss-inner); }
+
+.site-header nav { display: flex; gap: 1.25rem; font-size: 0.9rem; font-weight: 500; }
+.site-header nav a { color: var(--text); text-decoration: none; padding: 0.4rem 0; }
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 0.1em; text-underline-offset: 0.3em; }
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.site-footer a { color: var(--muted); }
+
+/* Headings, dates and labels use Inter */
+h1, h2, h3, h4 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 2rem 0 0.75rem;
+}
+h1 { font-size: 1.6rem; margin-top: 0; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+h4 { font-size: 1rem; }
+
+.meta, time, .count, .more, figcaption, .year {
+  font-family: var(--font-ui);
+}
+
+/* Post lists */
+.post-list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.post-list li { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: 0.1rem; padding: 0.4rem 0; }
+.post-list time { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; min-width: 7.5em; padding-top: 0.2em; }
+.post-list a { flex: 1 1 14rem; }
+.year { font-size: 1rem; color: var(--muted); margin: 2rem 0 0.25rem; }
+.recent h2 { font-size: 1rem; color: var(--muted); }
+.more { font-size: 0.85rem; }
+
+.tag-list { list-style: none; padding: 0; }
+.tag-list li { padding: 0.25rem 0; }
+.count { color: var(--muted); font-size: 0.8rem; margin-left: 0.4rem; }
+
+/* Posts */
+.post-header { margin-bottom: 2rem; }
+.post-header h1 { margin-bottom: 0.5rem; }
+.meta { color: var(--muted); font-size: 0.8rem; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.meta .tags { display: inline-flex; gap: 0.6rem; }
+.meta .tags a { color: var(--muted); }
+
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol, .prose blockquote, .prose pre, .prose figure, .prose table { margin: 0 0 1.25rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose li + li { margin-top: 0.3rem; }
+.prose blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+  font-style: italic;
+}
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+/* Code */
+code, kbd, samp, pre { font-family: var(--font-code); font-size: 0.8em; }
+:not(pre) > code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: var(--code-bg);
+  color: var(--text);
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.75rem;
+  -webkit-overflow-scrolling: touch;
+  tab-size: 4;
+}
+pre code { font-size: inherit; background: none; padding: 0; }
+@media (max-width: 47.99em) {
+  /* Let code blocks use the full phone width. */
+  .prose pre { margin-left: -1.25rem; margin-right: -1.25rem; border-radius: 0; padding-left: 1.25rem; padding-right: 1.25rem; }
+  pre { font-size: 0.78rem; }   /* about 14px on phones */
+}
+/* Zola (giallo) line helpers */
+.giallo-l { display: inline-block; min-height: 1lh; width: 100%; }
+.giallo-ln { display: inline-block; user-select: none; margin-right: 0.75em; min-width: 2ch; text-align: right; }
+/* Lines picked with hl_lines get a slightly stronger background and a marker. */
+.giallo-l[style*="background"] { box-shadow: inset 3px 0 0 var(--link); }
+
+/* Images, figures, graphs and other wide content */
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
+.prose img { display: block; margin: 0 auto; border-radius: 4px; }
+figure { margin: 0 0 1.5rem; }
+figcaption { color: var(--muted); font-size: 0.8rem; line-height: 1.45; margin-top: 0.6rem; text-align: center; }
+@media (min-width: 48em) {
+  figure.wide { margin-left: -4rem; margin-right: -4rem; }
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+.prose th, .prose td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.prose th { font-weight: 600; }
+
+.footnote-definition { font-size: 0.85rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
