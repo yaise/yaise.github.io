@@ -1,0 +1,26 @@
+{#- Reusable pieces. Components are global: no import needed. -#}
+
+{% component post_list(pages) %}
+<ul class="post-list">
+  {%- for p in pages %}
+  <li>
+    <time datetime="{{ p.date }}">{{ p.date | date(format="%b %-d, %Y") }}</time>
+    <a href="{{ p.permalink | safe }}">{{ p.title }}</a>
+  </li>
+  {%- endfor %}
+</ul>
+{% endcomponent post_list %}
+
+{#-
+  An image with an optional caption, for posts. In Markdown:
+    {{ <figure src="/images/photo.jpg" alt="What the image shows" caption="Optional caption" /> }}
+  Add wide={true} to let it run a little wider than the text on desktop.
+-#}
+{% component figure(src: string, alt: string = "", caption: string = "", width: string = "", height: string = "", wide: bool = false) %}
+<figure{% if wide %} class="wide"{% endif %}>
+  <img src="{{ src }}" alt="{{ alt }}"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="lazy" decoding="async">
+  {%- if caption %}
+  <figcaption>{{ caption }}</figcaption>
+  {%- endif %}
+</figure>
+{% endcomponent figure %}

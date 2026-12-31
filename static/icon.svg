@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="260 40 160 160">
+  <style>
+    .bg { fill: #222b39; } .outer { stroke: #f7f7f5; } .inner { stroke: #b9625a; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #28303c; } .outer { stroke: #eceae6; } .inner { stroke: #e0978d; } }
+  </style>
+  <rect class="bg" x="260" y="40" width="160" height="160" rx="32"/>
+  <g fill="none" stroke-width="8" stroke-linecap="round">
+    <path class="outer" d="M380 56 H322 A22 22 0 0 0 300 78 V98 A22 22 0 0 0 322 120 H358 A22 22 0 0 1 380 142 V162 A22 22 0 0 1 358 184 H300"/>
+    <path class="inner" d="M320 88 H349 A11 11 0 0 1 360 99 V109 A11 11 0 0 1 349 120 H331 A11 11 0 0 0 320 131 V141 A11 11 0 0 0 331 152 H360"/>
+  </g>
+</svg>

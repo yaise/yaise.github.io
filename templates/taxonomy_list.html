@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tags</h1>
+<ul class="tag-list">
+  {%- for term in terms %}
+  <li><a href="{{ term.permalink | safe }}">#{{ term.name }}</a> <span class="count">{{ term.pages | length }}</span></li>
+  {%- endfor %}
+</ul>
+{% endblock %}

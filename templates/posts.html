@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+{{ section.content | safe }}
+{%- for year, posts in section.pages | group_by(attribute="year") %}
+<h2 class="year">{{ year }}</h2>
+{{ <post_list pages={posts} /> }}
+{%- endfor %}
+{% endblock %}

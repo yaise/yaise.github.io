@@ -1,0 +1,42 @@
+# Site settings for Zola (https://www.getzola.org).
+# The Zola version is pinned in .github/workflows/deploy.yml; use the same one locally.
+
+base_url = "https://somesh.sasalatti.com"
+title = "Somesh Sasalatti"
+description = "Notes on software, photography and the things I tinker with."
+default_language = "en"
+author = "Somesh Sasalatti"
+
+compile_sass = false
+build_search_index = false
+
+# One Atom feed for all posts, at /atom.xml.
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+  { name = "tags", feed = false },
+]
+
+[markdown]
+smart_punctuation = true
+bottom_footnotes = true
+
+[markdown.highlighting]
+error_on_missing_language = true
+style = "inline"
+# Two small themes made for this site's palette, so every token keeps
+# at least 7:1 contrast on the code background (light and dark).
+extra_themes = ["highlight/slate-light.json", "highlight/slate-dark.json"]
+light_theme = "slate-light"
+dark_theme = "slate-dark"
+# The page CSS already sets color-scheme.
+add_color_scheme = false
+
+[link_checker]
+internal_level = "error"
+external_level = "warn"
+
+[extra]
+github = "https://github.com/yaise"
+twitter = "https://twitter.com/ssasalatti"
